@@ -4,11 +4,9 @@ import { TelemetryDataContext } from "./DataProvider";
 
 const RacingLine = () => {
 
-    const { data, dataIsLoaded } = useContext(TelemetryDataContext);
+    const { data } = useContext(TelemetryDataContext);
 
-  if (!dataIsLoaded) {
-    return <p>Loading...</p>;
-  }
+
 
   console.log(data);
 

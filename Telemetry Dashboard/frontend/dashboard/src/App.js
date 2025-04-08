@@ -3,20 +3,18 @@ import './App.css';
 import ThrottleSpeedChart from './ThrottleSpeed';
 import TractionCircle from './TractionCircle';
 import { TelemetryDataProvider } from './DataProvider';
+import { KafkaProvider } from './WebsocketProvider';
 import RacingLine from './RacingLine';
 
 function App() {
 
   return (
         <div className="App">
-          <TelemetryDataProvider>
+          <KafkaProvider>
+            <h1>Throttle/Speed/BrakePress</h1>
             <ThrottleSpeedChart />
-            <div>
-              <TractionCircle />
-              <RacingLine />
-            </div>
 
-          </TelemetryDataProvider>
+          </KafkaProvider>
     </div>
   );
 }

@@ -1,14 +1,12 @@
 import React, {useContext } from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { TelemetryDataContext } from "./DataProvider";
+import { TelemetryContext } from "./WebsocketProvider";
 
 const ThrottleSpeedChart = () => {
 
-    const { data, dataIsLoaded } = useContext(TelemetryDataContext);
+    const { data } = useContext(TelemetryContext);
 
-  if (!dataIsLoaded) {
-    return <p>Loading...</p>;
-  }
 
   console.log(data);
 
@@ -16,9 +14,20 @@ const ThrottleSpeedChart = () => {
     <div style={{ width: "100%", height: 300 }}>
       <ResponsiveContainer>
         <LineChart data={data}>
-          <XAxis dataKey="time" stroke="white" />
-          <YAxis yAxisId="left" orientation="left" stroke="white"/>
-          <YAxis yAxisId="right" orientation="right" stroke="white"/>
+          <XAxis 
+          dataKey="time" 
+          stroke="white"
+          label={{value: 'Time', position: 'insideBottom', offset: -5}} />
+          <YAxis 
+          yAxisId="left" 
+          orientation="left" 
+          stroke="white"
+          label={{value: 'BrakePress', angle: -90, position: 'insideLeft'}}/>
+          <YAxis
+           yAxisId="right" 
+           orientation="right" 
+           stroke="white"
+           label={{value: 'BrakePress', angle: 90, position: 'insideRight'}}/>
           <Tooltip />
           <Line dataKey="gps_speed" stroke="#8884d8" dot={false} yAxisId="left" name="GPS Speed" />
           <Line dataKey="ecu_throttle" stroke="#FF0000" dot={false} yAxisId="left" name="Throttle Position" />
