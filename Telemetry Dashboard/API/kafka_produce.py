@@ -4,7 +4,7 @@ from kafka import KafkaProducer
 
 # Kafka configuration
 KAFKA_BROKER = "localhost:9092"  # Change this to your Kafka broker address
-KAFKA_TOPIC = "telemetry"
+KAFKA_TOPIC = "telemetry-data"
 
 # Create Kafka producer
 producer = KafkaProducer(

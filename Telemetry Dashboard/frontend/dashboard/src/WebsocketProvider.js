@@ -36,7 +36,7 @@ export const KafkaProvider = ({ children }) => {
     const [latestData, setLatestData] = useState([]);
 
     useEffect(() => {
-        const ws = new WebSocket("ws://localhost:80");
+        const ws = new WebSocket("ws://localhost:8080");
 
         ws.onmessage = (event) => {
             const newData = JSON.parse(event.data);

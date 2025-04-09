@@ -16,7 +16,7 @@ const consumer = kafka.consumer({ groupId: "telemetry-group" });
 
 const run = async () => {
     await consumer.connect();
-    await consumer.subscribe({ topic: "telemetry", fromBeginning: true });
+    await consumer.subscribe({ topic: "telemetry-data", fromBeginning: true });
 
     await consumer.run({
         eachMessage: async ({ message }) => {
